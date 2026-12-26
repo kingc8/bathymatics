@@ -1,4 +1,4 @@
-# Bathymatics - Exploring NASA's bathymetry dataset visually.
+# Exploring NASA's bathymetry dataset visually.
 
 Contains real NASA elevation maps that can be scaled in real-time.
 
