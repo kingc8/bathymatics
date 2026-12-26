@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore changing coastlines and submerged landscapes with adjustable sea level, NASA elevation data and WebGL 2.">
+  <meta property="og:title" content="Bathymatics">
+  <meta property="og:description" content="Lower the oceans and explore submerged continental shelves in real time.">
+  <title>Bathymatics - Let's find Atlantis</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./camera.js" defer></script>
+  <script src="./shaders.js" defer></script>
+  <script src="./main.js" defer></script>
+</head>
+<body>
+  <main class="workspace">
+    <aside class="controls" aria-label="Bathymatics controls">
+      <header class="brand">
+        <h1>Bathymatics</h1>
+        <p class="subtitle">Finding Atlantis!</p>
+      </header>
+      <div class="control sea-level-control">
+        <div class="control-heading">
+          <label for="sea-level">Sea level (metres)</label>
+          <output id="sea-level-value" for="sea-level">0 m</output>
+        </div>
+        <input id="sea-level" type="range" min="-200" max="100" step="1" value="0" aria-describedby="sea-level-help">
+        <div class="range-labels" aria-hidden="true"><span>−200 m</span><span>+100 m</span></div>
+        <div class="presets" aria-label="Sea level presets">
+          <button id="sea-today" type="button" aria-pressed="true">Today</button>
+          <button id="sea-15k" type="button" aria-pressed="false">~15,000 years ago</button>
+        </div>
+        <p id="sea-level-help" class="control-note">15,000-year preset: −105 m (approx.). Modern terrain; past ice sheets and land motion not modelled.</p>
+      </div>
+      <div class="control">
+        <div class="control-heading">
+          <label for="scale">Scale</label>
+          <output id="scale-value" for="scale">1.00×</output>
+        </div>
+        <input id="scale" type="range" min="0.4" max="1.6" step="0.01" value="1.0">
+        <div class="range-labels" aria-hidden="true"><span>0.4×</span><span>1.6×</span></div>
+      </div>
+      <div class="control">
+        <div class="control-heading">
+          <label for="zoom">Camera altitude</label>
+          <output id="zoom-value" for="zoom">—</output>
+        </div>
+        <input id="zoom" type="range" min="0" max="1000" step="1" value="109" aria-label="Camera zoom">
+        <div class="range-labels" aria-hidden="true"><span>Far</span><span>Surface</span></div>
+      </div>
+      <div class="control">
+        <div class="control-heading">
+          <label for="relief">Vertical exaggeration</label>
+          <output id="relief-value" for="relief">20×</output>
+        </div>
+        <input id="relief" type="range" min="0" max="60" step="1" value="20">
+        <div class="range-labels" aria-hidden="true"><span>Flat</span><span>60×</span></div>
+      </div>
+      <div class="control">
+        <div class="control-heading">
+          <label for="atmosphere">Atmosphere</label>
+          <output id="atmosphere-value" for="atmosphere">100%</output>
+        </div>
+        <input id="atmosphere" type="range" min="0" max="2" step="0.05" value="1">
+        <div class="range-labels" aria-hidden="true"><span>Off</span><span>200%</span></div>
+      </div>
+      <div class="control">
+        <div class="control-heading">
+          <label for="ocean">Ocean opacity</label>
+          <output id="ocean-value" for="ocean">60%</output>
+        </div>
+        <input id="ocean" type="range" min="0" max="1" step="0.01" value="0.60">
+        <div class="range-labels" aria-hidden="true"><span>Hidden</span><span>Opaque</span></div>
+      </div>
+      <button id="reset" type="button">Reset view</button>
+      <p id="gpu-warning" class="control-note renderer-warning" role="status" hidden>Software WebGL detected. Rendering quality reduced. Enable browser graphics acceleration for smoother interaction.</p>
+      <div class="credits">
+        <p>Elevation: <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/topography-bathymetry-maps/" target="_blank" rel="noopener noreferrer">NASA Earth Observatory / GEBCO</a></p>
+        <p>Stars: <a href="https://science.nasa.gov/svs/deep-star-maps-2020/" target="_blank" rel="noopener noreferrer">NASA SVS · Deep Star Maps</a></p>
+        <p>Sea-level history: <a href="https://doi.org/10.1073/pnas.1411762111" target="_blank" rel="noopener noreferrer">Lambeck et al. (2014)</a></p>
+        <p>Illustrative relief, not a historical reconstruction or survey.</p>
+      </div>
+    </aside>
+    <section class="viewport" id="viewport" aria-label="Interactive Bathymatics globe">
+      <canvas id="scene" tabindex="0" aria-label="Interactive globe. Drag or use the arrow keys to rotate. Scroll or pinch to zoom. Q and E roll the camera."></canvas>
+      <div id="status" role="status">Loading NASA textures…</div>
+      <div class="hint" id="hint" hidden>Drag to orbit · Scroll / pinch to zoom</div>
+    </section>
+  </main>
+</body>
+</html>
